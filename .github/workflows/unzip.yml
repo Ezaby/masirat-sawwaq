@@ -1,0 +1,19 @@
+name: unzip-deploy
+on:
+  push:
+    paths: ['deploy-zips/*.zip']
+permissions:
+  contents: write
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          for z in deploy-zips/*.zip; do unzip -o "$z"; done
+          rm -rf deploy-zips
+          git config user.name "deploy-bot"
+          git config user.email "deploy@local"
+          git add -A
+          git commit -m "نشر النسخة القصوى" || true
+          git push
