@@ -1,7 +1,7 @@
 /* مسيرة سوّاق — ملك الموقف | Service Worker
    Cache-first for game files, versioned. Bump VERSION on every release
    so old caches are dropped on activate. */
-const VERSION = 'v2';
+const VERSION = 'v3';
 const CACHE = 'masirat-sawwaq-' + VERSION;
 
 const PRECACHE = [
